@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma' MAU Catering — Masakan Rumahan & Prasmanan Penuh Rasa</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Barlow Condensed (Display) + Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            herb: {
+              DEFAULT: '#1E4D3B',
+              dark: '#143629',
+              light: '#2A6750',
+              soft: '#EBF3EF',
+            },
+            gold: {
+              DEFAULT: '#D49B2A',
+              light: '#FBF3E2',
+              dark: '#B07D18',
+            },
+            terracotta: {
+              DEFAULT: '#C84B24',
+              dark: '#A43B1A',
+              soft: '#FDF0EC',
+            },
+            cream: '#FAF8F3',
+            ink: {
+              DEFAULT: '#181B18',
+              muted: '#5A625C',
+            },
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom typography & subtle visual polish */
+    body {
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+      background-color: #FAF8F3;
+      color: #181B18;
+      overflow-x: hidden;
+    }
+
+    .font-display-italic {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-style: italic;
+    }
+
+    .font-display-bold {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    /* Hide scrollbars on horizontal pill rows while keeping smooth touch scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle dot-grid overlay inspired by RIMBA campaign hero */
+    .dot-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px);
+      background-size: 14px 14px;
+    }
+
+    /* Custom smooth drawer & modal transitions */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Floating WhatsApp pulse ring */
+    @keyframes waPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+    .wa-float-pulse {
+      animation: waPulse 2.4s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- TOP ANNOUNCEMENT BAR                                                  -->
+  <!-- ===================================================================== -->
+  <div class="bg-herb-dark text-cream text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+      <span class="font-medium">
+        Gratis ongkir area terdekat mulai belanja <strong class="text-gold">Rp350.000</strong>
+      </span>
+      <span class="hidden sm:inline text-gold">•</span>
+      <a
+        href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20mau%20tanya%20menu%20dan%20paket%20katering."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline underline-offset-2 hover:text-gold font-semibold transition"
+      >
+        Pesan &amp; Konsultasi WA: 0888-0108-8344
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER & MEGA MENU                                             -->
+  <!-- ===================================================================== -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 sm:h-20 flex items-center justify-between gap-3">
+
+        <!-- Left: Mobile Menu Trigger + Ma' MAU Logo Badge -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            onclick="toggleMobileMenu(true)"
+            aria-label="Buka menu navigasi"
+            class="lg:hidden p-2.5 rounded-xl text-ink hover:bg-stone-100 active:scale-95 transition"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <!-- Brand Logo Lockup (Dark Pill with Ma' MAU Catering Emblem) -->
+          <a href="#beranda" onclick="resetFiltersAndScroll('beranda')" class="flex items-center gap-2.5 group shrink-0">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#1C1E1C] border-2 border-gold flex flex-col items-center justify-center leading-none shadow-sm group-hover:scale-105 transition">
+              <span class="font-display-italic text-gold text-[10px] tracking-wide">Ma'</span>
+              <span class="font-display-bold font-extrabold text-white text-sm tracking-tight -mt-0.5">MAU</span>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5">
+                <span class="font-display-bold font-extrabold text-xl sm:text-2xl tracking-tight text-herb uppercase leading-none">
+                  Ma' MAU
+                </span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-gold/20 text-gold-dark px-1.5 py-0.5 rounded-md">
+                  Catering
+                </span>
+              </div>
+              <span class="text-[10px] sm:text-[11px] text-ink-muted font-medium tracking-wide truncate max-w-[175px] sm:max-w-none">
+                Masakan Rumahan &amp; Prasmanan
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Center: Desktop Navigation with Mega Menu Triggers -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Navigasi Utama">
+          <button
+            type="button"
+            onmouseenter="openMegaMenu('lauk-utama')"
+            onclick="openMegaMenu('lauk-utama')"
+            class="px-3 py-2 rounded-lg text-sm font-bold tracking-wide uppercase text-ink hover:text-herb hover:bg-herb-soft/60 transition flex items-center gap-1"
+          >
+            Ayam &amp; Daging
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onmouseenter="openMegaMenu('ikan-seafood')"
+            onclick="openMegaMenu('ikan-seafood')"
+            class="px-3 py-2 rounded-lg text-sm font-bold tracking-wide uppercase text-ink hover:text-herb hover:bg-herb-soft/60 transition flex items-center gap-1"
+          >
+            Ikan &amp; Seafood
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onmouseenter="openMegaMenu('sayur-pelengkap')"
+            onclick="openMegaMenu('sayur-pelengkap')"
+            class="px-3 py-2 rounded-lg text-sm font-bold tracking-wide uppercase text-ink hover:text-herb hover:bg-herb-soft/60 transition flex items-center gap-1"
+          >
+            Sayur &amp; Pelengkap
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <a
+            href="#katalog-menu"
+            onclick="selectCategory('Semua')"
+            class="px-3 py-2 rounded-lg text-sm font-bold tracking-wide uppercase text-ink hover:text-herb hover:bg-herb-soft/60 transition"
+          >
+            Semua Menu
+          </a>
+
+          <a
+            href="#cerita-kami"
+            class="px-3 py-2 rounded-lg text-sm font-bold tracking-wide uppercase text-ink hover:text-herb hover:bg-herb-soft/60 transition"
+          >
+            Cerita Ma' MAU
+          </a>
+        </nav>
+
+        <!-- Right: Search, Saved/Favorites, WA Quick Link, and Cart/Pesanan Button -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Search Button -->
+          <button
+            type="button"
+            onclick="toggleSearchBar()"
+            aria-label="Cari menu"
+            class="p-2.5 rounded-xl text-ink hover:bg-stone-100 active:scale-95 transition"
+            title="Cari menu"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </button>
+
+          <!-- Saved Menu Modal Trigger -->
+          <button
+            type="button"
+            onclick="openSavedModal()"
+            aria-label="Menu favorit tersimpan"
+            class="relative p-2.5 rounded-xl text-ink hover:bg-stone-100 active:scale-95 transition"
+            title="Menu Favorit Tersimpan"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span
+              id="savedCountBadge"
+              class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-terracotta text-white text-[10px] font-bold flex items-center justify-center"
+            >0</span>
+          </button>
+
+          <!-- Cart / Pesanan Drawer Button -->
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            aria-label="Buka daftar pesanan"
+            class="relative flex items-center gap-2 bg-herb hover:bg-herb-dark text-white px-3 sm:px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm active:scale-95 transition shadow-sm"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Pesanan</span>
+            <span
+              id="cartCountBadge"
+              class="min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-ink text-xs font-extrabold flex items-center justify-center"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="searchBarContainer" class="hidden pb-4 pt-1 border-t border-stone-100">
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-stone-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="headerSearchInput"
+            type="text"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Cari menu: rendang, ayam bakar, cumi pete, sayur asem, semangka..."
+            class="w-full pl-11 pr-24 py-2.5 rounded-xl bg-cream border border-stone-300 focus:border-herb focus:ring-2 focus:ring-herb/20 outline-none text-sm text-ink"
+          />
+          <button
+            type="button"
+            onclick="clearSearch()"
+            class="absolute right-2.5 text-xs font-bold text-stone-500 hover:text-ink px-2 py-1 rounded-lg"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEGA MENU DROPDOWN PANEL (Desktop) -->
+    <div
+      id="megaMenuPanel"
+      onmouseleave="closeMegaMenu()"
+      class="hidden lg:block absolute left-0 right-0 bg-white border-b border-stone-200 shadow-xl z-30"
+    >
+      <div id="megaMenuContent" class="max-w-7xl mx-auto px-8 py-6"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO CAMPAIGN SECTION                                                 -->
+  <!-- ===================================================================== -->
+  <section id="beranda" class="relative overflow-hidden bg-herb-dark text-white">
+    <!-- Layered Background Visual -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1800&q=80"
+        alt="Hidangan masakan rumahan dan prasmanan Ma' MAU Catering"
+        onerror="this.src='https://placehold.co/1600x900/1E4D3B/FAF8F3?text=Ma%27+MAU+Catering'"
+        class="w-full h-full object-cover object-center opacity-45 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-herb-dark/95 via-herb-dark/80 to-herb-dark/45"></div>
+      <div class="absolute inset-0 dot-pattern opacity-70"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 backdrop-blur-sm border border-gold/40 px-3.5 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-gold">
+              DAPUR BUKA TIAP HARI • NASI KOTAK, RANTANGAN &amp; PRASMANAN
+            </span>
+          </div>
+
+          <h1 class="font-display-bold font-extrabold uppercase leading-[0.93] tracking-tight text-4xl sm:text-6xl lg:text-7xl">
+            MASAKAN RUMAHAN &amp; PRASMANAN
+            <span class="block font-display-italic text-gold mt-1">PENUH RASA!</span>
+          </h1>
+
+          <p class="text-stone-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Dari <strong class="text-white">Rendang &amp; Ayam Bakar</strong> berbumbu meresap, aneka <strong class="text-white">Ikan, Seafood &amp; Telur</strong>, hingga <strong class="text-white">Sayur Segar, Gorengan &amp; Buah</strong>. Dimasak fresh setiap hari untuk makan keluarga, kantor, arisan, dan hajatan.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a
+              href="#katalog-menu"
+              onclick="selectCategory('Semua')"
+              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-100 text-ink font-display-bold font-extrabold uppercase tracking-wider text-lg px-7 py-3.5 rounded-xl shadow-lg active:scale-[0.99] transition"
+            >
+              <span>LIHAT MENU LENGKAP</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20ingin%20pesan%20menu%20catering.%20Boleh%20minta%20info%20paket%20dan%20ketersediaannya%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracotta-dark text-white border border-gold/40 font-display-bold font-extrabold uppercase tracking-wider text-lg px-7 py-3.5 rounded-xl shadow-lg active:scale-[0.99] transition"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.41zM12.05 21.8h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 01-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>PESAN VIA WHATSAPP</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats Row -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="font-display-bold font-extrabold text-2xl sm:text-3xl text-gold">42+</div>
+              <div class="text-xs sm:text-sm text-stone-300">Varian Masakan</div>
+            </div>
+            <div>
+              <div class="font-display-bold font-extrabold text-2xl sm:text-3xl text-gold">8</div>
+              <div class="text-xs sm:text-sm text-stone-300">Kategori Pilihan</div>
+            </div>
+            <div>
+              <div class="font-display-bold font-extrabold text-2xl sm:text-3xl text-gold">100%</div>
+              <div class="text-xs sm:text-sm text-stone-300">Fresh &amp; Halal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Spotlight Card (Featured Menu Highlight) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-ink rounded-3xl p-4 sm:p-5 shadow-2xl border-2 border-gold/60">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-stone-100">
+              <img
+                src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80"
+                alt="Rendang Sapi & Ayam Bakar Ma' MAU Catering"
+                onerror="this.src='https://placehold.co/800x600/1E4D3B/FAF8F3?text=Paket+Andalan+Ma%27+MAU'"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full shadow">
+                TERLARIS MINGGU INI
+              </span>
+              <span class="absolute bottom-3 right-3 bg-ink/85 backdrop-blur-sm text-gold text-xs font-bold px-3 py-1 rounded-full">
+                Bisa Custom Level Pedas
+              </span>
+            </div>
+
+            <div class="pt-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-herb">Rekomendasi Koki</span>
+                  <h2 class="font-display-bold font-extrabold text-2xl uppercase text-ink leading-tight">
+                    Paket Lauk Rumahan &amp; Prasmanan
+                  </h2>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                Pilih satuan per porsi, box nasi/lauk, atau tray prasmanan untuk acara kantor, keluarga, dan syukuran. Klik menu apa saja untuk susun pesanan lalu kirim langsung ke WhatsApp.
+              </p>
+              <div class="pt-2 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="openDishDetail('rendang')"
+                  class="flex-1 bg-herb hover:bg-herb-dark text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition active:scale-[0.99]"
+                >
+                  Lihat Contoh: Rendang
+                </button>
+                <a
+                  href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20tertarik%20dengan%20Paket%20Lauk%20Rumahan%20%26%20Prasmanan."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-gold/20 hover:bg-gold/30 text-gold-dark font-bold text-xs sm:text-sm py-2.5 px-3.5 rounded-xl transition"
+                >
+                  Chat WA
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CATEGORY TILES ("BELANJA PER KATEGORI")                               -->
+  <!-- ===================================================================== -->
+  <section id="kategori" class="py-12 sm:py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta">
+            JELAJAHI BERDASARKAN JENIS MASAKAN
+          </span>
+          <h2 class="font-display-bold font-extrabold uppercase text-3xl sm:text-4xl text-ink mt-0.5">
+            BELANJA PER KATEGORI
+          </h2>
+        </div>
+        <p class="text-sm text-ink-muted max-w-md">
+          Klik kategori di bawah untuk langsung menyaring daftar menu lengkap Ma' MAU Catering.
+        </p>
+      </div>
+
+      <!-- 8 Category Tiles Grid -->
+      <div id="categoryTilesGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FULL FILTERABLE & SORTABLE MENU CATALOG ("SEMUA MENU")                -->
+  <!-- ===================================================================== -->
+  <section id="katalog-menu" class="py-12 sm:py-16 bg-white border-y border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading & Sort Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-herb">
+            <span>DAFTAR MASAKAN LENGKAP</span>
+            <span>•</span>
+            <span id="catalogCountLabel">42 menu</span>
+          </div>
+          <h2 class="font-display-bold font-extrabold uppercase text-3xl sm:text-5xl text-ink mt-1">
+            SEMUA MENU MA' MAU
+          </h2>
+          <p class="text-sm text-ink-muted mt-1">
+            Masakan rumahan &amp; prasmanan penuh rasa — harga estimasi per porsi satuan (tersedia opsi porsi/box/tray di detail menu).
+          </p>
+        </div>
+
+        <!-- Search + Sort Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative">
+            <input
+              id="catalogSearchInput"
+              type="text"
+              oninput="handleSearchInput(this.value)"
+              placeholder="Cari nama masakan / bahan..."
+              class="w-full sm:w-56 pl-9 pr-3 py-2 rounded-xl bg-cream border border-stone-300 focus:border-herb focus:ring-2 focus:ring-herb/20 outline-none text-sm"
+            />
+            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-2 bg-cream border border-stone-300 rounded-xl px-3 py-2">
+            <label for="sortSelect" class="text-xs font-bold text-ink-muted whitespace-nowrap">Urutkan:</label>
+            <select
+              id="sortSelect"
+              onchange="handleSortChange(this.value)"
+              class="bg-transparent text-sm font-bold text-ink outline-none cursor-pointer w-full"
+            >
+              <option value="rekomendasi">Rekomendasi</option>
+              <option value="harga-rendah">Harga Terendah</option>
+              <option value="harga-tinggi">Harga Tertinggi</option>
+              <option value="nama-az">Nama (A - Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills (Scrollable on mobile, wrapped on desktop) -->
+      <div id="categoryFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-7 border-b border-stone-200"></div>
+
+      <!-- Active Filter Banner (shown when filtered or searched) -->
+      <div id="activeFilterBanner" class="hidden mb-6 bg-herb-soft border border-herb/20 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div id="activeFilterText" class="text-sm font-semibold text-herb-dark"></div>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="text-xs font-extrabold uppercase tracking-wider bg-white text-herb px-3 py-1.5 rounded-lg border border-herb/30 hover:bg-herb hover:text-white transition"
+        >
+          Tampilkan Semua Menu
+        </button>
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menuCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyCatalogState" class="hidden text-center py-14 px-4 bg-cream rounded-3xl border border-stone-200">
+        <div class="text-4xl mb-2">🍽️</div>
+        <h3 class="font-display-bold font-extrabold text-2xl uppercase text-ink">Menu Tidak Ditemukan</h3>
+        <p class="text-sm text-ink-muted mt-1 max-w-md mx-auto">
+          Coba kata kunci lain atau pilih kategori "Semua" untuk melihat seluruh menu Ma' MAU Catering.
+        </p>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="mt-4 bg-herb hover:bg-herb-dark text-white font-bold text-sm px-5 py-2.5 rounded-xl transition"
+        >
+          Reset Filter &amp; Pencarian
+        </button>
+      </div>
+
+      <!-- Inline WhatsApp CTA Banner below catalog -->
+      <div class="mt-10 bg-gradient-to-r from-herb to-herb-dark text-white rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-4 shadow-md">
+        <div class="text-center md:text-left">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-gold">REQUEST MENU CUSTOM / PAKET BESAR</span>
+          <h3 class="font-display-bold font-extrabold uppercase text-2xl sm:text-3xl mt-0.5">
+            Butuh Susunan Menu Khusus untuk Acara atau Kantor?
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-200 mt-1">
+            Tim Ma' MAU siap bantu hitung porsi, kombinasi lauk, dan penawaran terbaik langsung via WhatsApp.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20mau%20konsultasi%20susunan%20menu%20dan%20estimasi%20harga%20catering."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center gap-2.5 bg-gold hover:bg-gold-dark text-ink font-extrabold text-sm px-6 py-3.5 rounded-xl shadow transition active:scale-[0.99]"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.41zM12.05 21.8h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 01-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Chat WA 0888-0108-8344</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BRAND STORY, 5 PILLARS & CAMPAIGN PACKAGES ("CERITA KAMI")            -->
+  <!-- ===================================================================== -->
+  <section id="cerita-kami" class="py-14 sm:py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+      <!-- Story Header & Narrative -->
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta">
+            CERITA KAMI • IDENTITAS MA' MAU CATERING
+          </span>
+          <h2 class="font-display-bold font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.96]">
+            HANGATNYA DAPUR RUMAHAN DALAM SETIAP SAJIAN
+          </h2>
+          <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+            <strong>Ma' MAU Catering</strong> lahir dari kecintaan pada masakan rumahan Nusantara yang akrab di lidah keluarga Indonesia — kaya rempah, pas bumbunya, dan selalu dibuat dengan bahan segar pilihan.
+          </p>
+          <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+            Logo lingkaran keemasan membingkai tulisan <span class="font-display-italic font-bold text-ink">Ma'</span> dan huruf tebal <strong class="text-ink">MAU Catering</strong> sebagai simbol kehangatan, keramahtamahan, dan kesiapan kami memenuhi kebutuhan makan harian maupun acara spesial Anda.
+          </p>
+        </div>
+
+        <!-- Event & Campaign Packages Card -->
+        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-herb-soft text-herb mb-2">
+                PAKET HARIAN &amp; KANTOR
+              </span>
+              <h3 class="font-display-bold font-extrabold uppercase text-2xl text-ink">
+                Rantang &amp; Nasi Box
+              </h3>
+              <p class="text-xs sm:text-sm text-ink-muted mt-1.5">
+                Cocok untuk makan siang keluarga, rapat kantor, syukuran, hingga pengajian. Bisa pilih lauk ayam, daging, ikan, sayur, dan buah.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20mau%20tanya%20paket%20Rantang%20%26%20Nasi%20Box."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center justify-center bg-herb hover:bg-herb-dark text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 rounded-xl transition"
+            >
+              Tanya Paket Box via WA
+            </a>
+          </div>
+
+          <div class="bg-herb-dark text-white rounded-2xl p-5 border border-gold/40 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-gold/20 text-gold mb-2">
+                PAKET ACARA &amp; KELUARGA
+              </span>
+              <h3 class="font-display-bold font-extrabold uppercase text-2xl text-white">
+                Prasmanan &amp; Hajatan
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-200 mt-1.5">
+                Tray masakan hangat siap saji untuk arisan, gathering, lamaran, atau kumpul keluarga besar dengan porsi yang bisa disesuaikan.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20mau%20konsultasi%20paket%20Prasmanan%20%26%20Hajatan."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center justify-center bg-gold hover:bg-gold-dark text-ink font-extrabold text-xs uppercase tracking-wider py-2.5 px-4 rounded-xl transition"
+            >
+              Konsultasi Acara WA
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Brand Pillars ("5 Karakter Ma' MAU Catering") -->
+      <div>
+        <div class="mb-5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-herb">STANDAR DAPUR KAMI</span>
+          <h3 class="font-display-bold font-extrabold uppercase text-2xl sm:text-3xl text-ink">
+            5 KARAKTER UTAMA MA' MAU CATERING
+          </h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-stone-200 hover:border-herb transition">
+            <div class="w-9 h-9 rounded-xl bg-herb-soft text-herb font-display-bold font-extrabold text-lg flex items-center justify-center mb-3">01</div>
+            <h4 class="font-display-bold font-extrabold uppercase text-xl text-ink">Segar Tiap Hari</h4>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              Bahan baku ayam, daging, ikan, seafood, sayur, dan buah dipilih segar untuk dimasak sesuai jadwal pesanan.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-stone-200 hover:border-herb transition">
+            <div class="w-9 h-9 rounded-xl bg-gold-light text-gold-dark font-display-bold font-extrabold text-lg flex items-center justify-center mb-3">02</div>
+            <h4 class="font-display-bold font-extrabold uppercase text-xl text-ink">Bumbu Rumahan Asli</h4>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              Racikan bumbu balado, semur, rica-rica, pesmol, hingga rendang yang gurih meresap khas masakan rumah.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-stone-200 hover:border-herb transition">
+            <div class="w-9 h-9 rounded-xl bg-terracotta-soft text-terracotta font-display-bold font-extrabold text-lg flex items-center justify-center mb-3">03</div>
+            <h4 class="font-display-bold font-extrabold uppercase text-xl text-ink">Higienis &amp; Halal</h4>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              Proses persiapan dan pengemasan menjaga kebersihan dapur serta kualitas rasa yang aman disantap semua usia.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-stone-200 hover:border-herb transition">
+            <div class="w-9 h-9 rounded-xl bg-herb-soft text-herb font-display-bold font-extrabold text-lg flex items-center justify-center mb-3">04</div>
+            <h4 class="font-display-bold font-extrabold uppercase text-xl text-ink">Tepat Waktu</h4>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              Pengantaran terkoordinasi agar hidangan tiba tepat waktu untuk jam makan siang, rapat, maupun acara keluarga.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-stone-200 hover:border-herb transition sm:col-span-2 lg:col-span-1">
+            <div class="w-9 h-9 rounded-xl bg-gold-light text-gold-dark font-display-bold font-extrabold text-lg flex items-center justify-center mb-3">05</div>
+            <h4 class="font-display-bold font-extrabold uppercase text-xl text-ink">Fleksibel untuk Acara</h4>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              Bisa pesan satuan, per box, atau tray prasmanan dengan penyesuaian tingkat pedas sesuai permintaan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter / Kabar Dapur & Promo Signup -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta">KABAR DAPUR MA' MAU</span>
+          <h3 class="font-display-bold font-extrabold uppercase text-2xl sm:text-3xl text-ink mt-1">
+            Dapatkan Info Menu Spesial &amp; Promo Catering
+          </h3>
+          <p class="text-xs sm:text-sm text-ink-muted mt-1">
+            Daftarkan email Anda untuk menerima pembaruan menu musiman, paket hemat acara, dan promo khusus dari Ma' MAU Catering.
+          </p>
+        </div>
+
+        <form id="newsletterForm" onsubmit="handleNewsletterSubmit(event)" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="newsletterEmail"
+            type="email"
+            required
+            placeholder="Masukkan alamat email Anda"
+            class="w-full sm:w-72 px-4 py-3 rounded-xl bg-cream border border-stone-300 focus:border-herb focus:ring-2 focus:ring-herb/20 outline-none text-sm"
+          />
+          <button
+            type="submit"
+            class="bg-herb hover:bg-herb-dark text-white font-bold text-sm px-6 py-3 rounded-xl transition active:scale-[0.99] whitespace-nowrap"
+          >
+            Langganan Info
+          </button>
+        </form>
+      </div>
+      <div id="newsletterFeedback" class="hidden -mt-10 text-sm font-semibold text-herb bg-herb-soft px-4 py-2.5 rounded-xl"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-ink text-stone-300 pt-14 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-[#1C1E1C] border-2 border-gold flex flex-col items-center justify-center leading-none">
+              <span class="font-display-italic text-gold text-[10px]">Ma'</span>
+              <span class="font-display-bold font-extrabold text-white text-sm -mt-0.5">MAU</span>
+            </div>
+            <div>
+              <div class="font-display-bold font-extrabold text-2xl uppercase text-white tracking-tight leading-none">
+                Ma' MAU Catering
+              </div>
+              <div class="text-xs text-gold font-medium mt-0.5">
+                Masakan Rumahan &amp; Prasmanan Penuh Rasa
+              </div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-md">
+            Menyajikan aneka masakan ayam, daging, ikan, seafood, telur, gorengan, sayur, dan buah segar dengan cita rasa rumahan untuk kebutuhan harian maupun acara spesial.
+          </p>
+          <div class="pt-1">
+            <a
+              href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20ingin%20menghubungi%20admin."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-sm font-bold text-gold hover:underline"
+            >
+              <span>WhatsApp Resmi: 0888-0108-8344</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Categories Column -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <h4 class="font-display-bold font-extrabold uppercase text-lg text-white tracking-wide">
+            Kategori Menu
+          </h4>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="#katalog-menu" onclick="selectCategory('Ayam')" class="hover:text-gold transition">Ayam (8 Menu)</a></li>
+            <li><a href="#katalog-menu" onclick="selectCategory('Daging')" class="hover:text-gold transition">Daging (4 Menu)</a></li>
+            <li><a href="#katalog-menu" onclick="selectCategory('Ikan')" class="hover:text-gold transition">Ikan (8 Menu)</a></li>
+            <li><a href="#katalog-menu" onclick="selectCategory('Seafood')" class="hover:text-gold transition">Seafood (3 Menu)</a></li>
+            <li><a href="#katalog-menu" onclick="selectCategory('Telur')" class="hover:text-gold transition">Telur (4 Menu)</a></li>
+            <li><a href="#katalog-menu" onclick="selectCategory('Gorengan')" class="hover:text-gold transition">Gorengan (4 Menu)</a></li>
+            <li><a href="#katalog-menu" onclick="selectCategory('Sayur')" class="hover:text-gold transition">Sayur (7 Menu)</a></li>
+            <li><a href="#katalog-menu" onclick="selectCategory('Buah')" class="hover:text-gold transition">Buah (4 Menu)</a></li>
+          </ul>
+        </div>
+
+        <!-- Ordering & Contact Column -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-display-bold font-extrabold uppercase text-lg text-white tracking-wide">
+            Pemesanan &amp; Layanan
+          </h4>
+          <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+            Pilih menu di katalog, atur porsi atau tingkat pedas, masukkan ke daftar pesanan, lalu kirim ringkasan pesanan langsung ke WhatsApp Ma' MAU Catering.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button
+              type="button"
+              onclick="openCartDrawer()"
+              class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition"
+            >
+              Buka Daftar Pesanan
+            </button>
+            <a
+              href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20mau%20pesan%20catering."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold px-3.5 py-2 rounded-xl transition"
+            >
+              Chat WA 088801088344
+            </a>
+          </div>
+          <p class="text-[11px] text-stone-400 pt-2 leading-relaxed">
+            *Catatan: Harga yang tertera pada website merupakan estimasi awal dan dapat disesuaikan berdasarkan jumlah porsi, paket acara, serta jarak pengiriman saat konfirmasi via WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-400">
+        <div>© <span id="currentYear">2026</span> Ma' MAU Catering. Seluruh hak cipta dilindungi.</div>
+        <div>Masakan Rumahan &amp; Prasmanan Penuh Rasa • WA 0888-0108-8344</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING WHATSAPP BUTTON                                              -->
+  <!-- ===================================================================== -->
+  <a
+    href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20ingin%20bertanya%20mengenai%20menu%20dan%20pemesanan."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat WhatsApp Ma' MAU Catering"
+    class="wa-float-pulse fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5B] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl transition active:scale-95"
+  >
+    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.41zM12.05 21.8h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 01-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="hidden sm:inline">WhatsApp 088801088344</span>
+    <span class="sm:hidden">WA Catering</span>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE NAVIGATION DRAWER                                              -->
+  <!-- ===================================================================== -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileMenu(false)" class="drawer-backdrop fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <aside class="drawer-panel relative z-10 w-80 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-herb-dark text-white">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-[#1C1E1C] border border-gold flex flex-col items-center justify-center leading-none">
+              <span class="font-display-italic text-gold text-[9px]">Ma'</span>
+              <span class="font-display-bold font-extrabold text-white text-xs -mt-0.5">MAU</span>
+            </div>
+            <div>
+              <div class="font-display-bold font-extrabold uppercase text-lg leading-none">Ma' MAU Catering</div>
+              <div class="text-[11px] text-gold">Menu &amp; Navigasi</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="toggleMobileMenu(false)"
+            aria-label="Tutup menu"
+            class="p-2 rounded-lg hover:bg-white/10"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-4 space-y-5">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-stone-400 mb-2">Halaman Utama</div>
+            <div class="space-y-1">
+              <a href="#beranda" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl font-bold text-sm hover:bg-cream">Beranda</a>
+              <a href="#katalog-menu" onclick="selectCategory('Semua'); toggleMobileMenu(false);" class="block px-3 py-2.5 rounded-xl font-bold text-sm hover:bg-cream">Semua Menu (42)</a>
+              <a href="#cerita-kami" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl font-bold text-sm hover:bg-cream">Cerita Ma' MAU &amp; Paket</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-stone-400 mb-2">Kategori Masakan</div>
+            <div id="mobileCategoryList" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-stone-200 bg-cream space-y-2">
+        <a
+          href="https://wa.me/6288801088344?text=Halo%20Ma%27%20MAU%20Catering%2C%20saya%20mau%20pesan%20menu."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5B] text-white font-bold text-xs uppercase tracking-wider py-3 rounded-xl shadow"
+        >
+          <span>Pesan via WA 088801088344</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MENU DETAIL MODAL                                                     -->
+  <!-- ===================================================================== -->
+  <div id="dishDetailModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeDishDetail()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div class="relative min-h-full flex items-center justify-center p-3 sm:p-6">
+      <div
+        id="dishDetailCard"
+        class="relative z-10 w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-stone-200"
+      >
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT ORDER / CART DRAWER ("PESANAN SAYA")                        -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCartDrawer()" class="drawer-backdrop fixed inset-0 bg-black/55 backdrop-blur-xs"></div>
+    <div class="fixed inset-y-0 right-0 z-10 w-full max-w-md bg-white shadow-2xl flex flex-col">
+
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-herb-dark text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-display-bold font-extrabold uppercase text-2xl tracking-tight leading-none">
+            Daftar Pesanan
+          </h2>
+          <p id="cartHeaderSubtitle" class="text-xs text-stone-300 mt-0.5">0 item dipilih</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCartDrawer()"
+          aria-label="Tutup daftar pesanan"
+          class="p-2 rounded-xl hover:bg-white/10 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Delivery Progress Bar -->
+      <div class="px-5 py-3 bg-cream border-b border-stone-200">
+        <div id="freeDeliveryText" class="text-xs font-bold text-herb-dark mb-1.5">
+          Belanja Rp350.000 lagi untuk gratis ongkir area terdekat!
+        </div>
+        <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden">
+          <div id="freeDeliveryBar" class="h-full bg-gold transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+      <!-- Customer Info & WhatsApp Checkout Footer -->
+      <div class="p-5 border-t border-stone-200 bg-cream space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="customerNameInput" class="block text-[11px] font-bold uppercase text-ink-muted mb-1">
+              Nama Pemesan
+            </label>
+            <input
+              id="customerNameInput"
+              type="text"
+              placeholder="Contoh: Ibu Rina"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 focus:border-herb outline-none text-xs sm:text-sm"
+            />
+          </div>
+          <div>
+            <label for="eventDateInput" class="block text-[11px] font-bold uppercase text-ink-muted mb-1">
+              Tanggal / Waktu Acara
+            </label>
+            <input
+              id="eventDateInput"
+              type="text"
+              placeholder="Contoh: Minggu, 12:00 WIB"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 focus:border-herb outline-none text-xs sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-bold uppercase text-ink-muted">Estimasi Subtotal</span>
+          <span id="cartSubtotalDisplay" class="font-display-bold font-extrabold text-2xl text-ink">Rp0</span>
+        </div>
+
+        <button
+          type="button"
+          onclick="checkoutViaWhatsApp()"
+          class="w-full flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5B] text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-lg active:scale-[0.99] transition"
+        >
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.41zM12.05 21.8h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 01-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>PESAN SEKARANG VIA WHATSAPP (0888-0108-8344)</span>
+        </button>
+        <p class="text-[11px] text-center text-ink-muted">
+          Klik tombol di atas untuk membuka WhatsApp dengan format pesanan otomatis.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SAVED / FAVORITE DISHES MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="savedModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeSavedModal()" class="fixed inset-0 bg-black/55 backdrop-blur-xs"></div>
+    <div class="relative min-h-full flex items-center justify-center p-4">
+      <div class="relative z-10 w-full max-w-2xl bg-white rounded-3xl shadow-2xl p-6 border border-stone-200">
+        <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+          <div>
+            <h3 class="font-display-bold font-extrabold uppercase text-2xl text-ink">Menu Favorit Tersimpan</h3>
+            <p class="text-xs text-ink-muted">Daftar masakan yang Anda tandai hati untuk dipesan nanti.</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeSavedModal()"
+            aria-label="Tutup menu favorit"
+            class="p-2 rounded-xl hover:bg-stone-100"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="savedModalBody" class="py-5 space-y-3 max-h-[65vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="toastBanner"
+    class="fixed top-20 right-4 z-[60] hidden max-w-sm bg-ink text-white px-4 py-3 rounded-2xl shadow-2xl border border-gold/50 flex items-center gap-3 text-xs sm:text-sm font-semibold"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
+    <span id="toastMessage">Ditambahkan ke pesanan.</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Ma' MAU Catering Web Application State & Menu Data
+     * Contains all 42 dishes across 8 categories from the uploaded menu sheets,
+     * interactive filtering/sorting, detail modal with portion & spice/style options,
+     * slide-out cart drawer, and direct WhatsApp checkout to 088801088344.
+     */
+
+    const WA_NUMBER = '6288801088344';
+    const FREE_DELIVERY_THRESHOLD = 350000;
+
+    // Portion/pack multipliers & labels relative to base per-portion price
+    const PORTION_OPTIONS = [
+      { id: 'satuan', label: 'Porsi Satuan', multiplier: 1, note: '1 porsi sajian rumahan' },
+      { id: 'box10', label: 'Box 10 Porsi', multiplier: 9.5, note: 'Hemat 5% untuk 10 porsi' },
+      { id: 'tray25', label: 'Tray Prasmanan (±25 Porsi)', multiplier: 23, note: 'Cocok untuk acara & kumpul keluarga' },
+    ];
+
+    // Categories metadata with visual icons & accent tones
+    const CATEGORIES = [
+      { id: 'Semua', name: 'Semua Menu', emoji: '🍽️', bg: 'bg-herb-soft text-herb' },
+      { id: 'Ayam', name: 'Ayam', emoji: '🍗', bg: 'bg-amber-100 text-amber-900' },
+      { id: 'Daging', name: 'Daging', emoji: '🥩', bg: 'bg-orange-100 text-orange-900' },
+      { id: 'Ikan', name: 'Ikan', emoji: '🐟', bg: 'bg-emerald-100 text-emerald-900' },
+      { id: 'Seafood', name: 'Seafood', emoji: '🦐', bg: 'bg-sky-100 text-sky-900' },
+      { id: 'Telur', name: 'Telur', emoji: '🥚', bg: 'bg-yellow-100 text-yellow-900' },
+      { id: 'Gorengan', name: 'Gorengan', emoji: '🥟', bg: 'bg-lime-100 text-lime-900' },
+      { id: 'Sayur', name: 'Sayur', emoji: '🥗', bg: 'bg-green-100 text-green-900' },
+      { id: 'Buah', name: 'Buah', emoji: '🍉', bg: 'bg-rose-100 text-rose-900' },
+    ];
+
+    // Complete Menu Catalog (All items from Ma' MAU Catering menu sheets)
+    const MENU_ITEMS = [
+      // ================= 1. AYAM (8 items) =================
+      {
+        id: 'ayam-goreng-serundeng',
+        name: 'Ayam Goreng (Serundeng)',
+        category: 'Ayam',
+        price: 18000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80',
+        description: 'Ayam ungkep bumbu rempah pilihan yang digoreng hingga renyah di luar, empuk di dalam, disajikan bersama taburan serundeng kelapa gurih.',
+        ingredients: 'Potongan ayam segar, kelapa parut serundeng, bawang putih, ketumbar, kunyit, lengkuas, daun salam.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ayam-goreng-balado',
+        name: 'Ayam Goreng Balado',
+        category: 'Ayam',
+        price: 19000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+        description: 'Ayam goreng gurih yang dibalut sambal balado merah ulek kasar dengan perpaduan rasa pedas, gurih, dan sedikit segar.',
+        ingredients: 'Ayam pilihan, cabai merah keriting, cabai rawit, bawang merah, tomat, garam, gula.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ayam-goreng-saus-mentega',
+        name: 'Ayam Goreng Saus Mentega',
+        category: 'Ayam',
+        price: 20000,
+        badge: 'BARU',
+        image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80',
+        description: 'Potongan ayam gurih yang ditumis dengan saus mentega wangi bawang bombay, kecap manis, dan sentuhan gurih lembut yang disukai anak maupun dewasa.',
+        ingredients: 'Ayam pilihan, mentega/margarin, bawang bombay, bawang putih, kecap manis, saus tiram.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ayam-bakar',
+        name: 'Ayam Bakar',
+        category: 'Ayam',
+        price: 20000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+        description: 'Ayam yang diungkep bumbu kecap rempah lalu dibakar hingga beraroma smokey harum dengan olesan bumbu meresap sampai ke serat daging.',
+        ingredients: 'Ayam segar, kecap manis, bawang merah, bawang putih, ketumbar, jahe, serai.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ayam-semur',
+        name: 'Ayam Semur',
+        category: 'Ayam',
+        price: 19000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        description: 'Masakan ayam berkuah kecap kental khas rumahan dengan aroma pala, kayu manis, dan rempah hangat yang menenangkan.',
+        ingredients: 'Ayam pilihan, kecap manis, bawang merah, bawang putih, pala, kemiri, lada.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ayam-teriyaki',
+        name: 'Ayam Teriyaki',
+        category: 'Ayam',
+        price: 20000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80',
+        description: 'Potongan ayam empuk dengan balutan saus teriyaki gurih manis dan irisan bawang bombay yang nikmat untuk menu box maupun prasmanan.',
+        ingredients: 'Ayam pilihan, saus teriyaki, bawang bombay, bawang putih, jahe, wijen.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ayam-rica-rica',
+        name: 'Ayam Rica-rica',
+        category: 'Ayam',
+        price: 20000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=800&q=80',
+        description: 'Ayam bumbu rica-rica khas Nusantara dengan aroma daun jeruk, serai, dan jahe segar yang menggugah selera makan.',
+        ingredients: 'Ayam segar, cabai merah & rawit, daun jeruk, serai, jahe, bawang merah, bawang putih.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'pepes-ayam',
+        name: 'Pepes Ayam',
+        category: 'Ayam',
+        price: 19000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+        description: 'Ayam berbumbu rempah dan kemangi segar yang dikukus dalam balutan daun pisang sehingga daging tetap lembut dan harum.',
+        ingredients: 'Ayam pilihan, daun pisang, daun kemangi, tomat, bawang merah, bawang putih, kunyit.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+
+      // ================= 2. DAGING (4 items) =================
+      {
+        id: 'rendang',
+        name: 'Rendang',
+        category: 'Daging',
+        price: 28000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        description: 'Potongan daging sapi pilihan yang dimasak perlahan dengan santan dan bumbu rempah kaya rasa hingga pekat dan empuk.',
+        ingredients: 'Daging sapi pilihan, santan, lengkuas, serai, daun kunyit, daun jeruk, cabai & rempah.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'semur-daging',
+        name: 'Semur Daging',
+        category: 'Daging',
+        price: 26000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80',
+        description: 'Daging sapi empuk dimasak dengan kuah kecap manis berbumbu pala dan rempah rumahan yang gurih legit.',
+        ingredients: 'Daging sapi, kecap manis, bawang merah, bawang putih, pala, cengkeh, lada.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'sop-daging',
+        name: 'Sop Daging',
+        category: 'Daging',
+        price: 25000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+        description: 'Kuah kaldu daging sapi bening gurih yang hangat dilengkapi potongan daging empuk, wortel, kentang, dan taburan seledri serta bawang goreng.',
+        ingredients: 'Daging sapi, kaldu sapi, wortel, kentang, daun bawang, seledri, bawang goreng.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'beef-teriyaki',
+        name: 'Beef Teriyaki',
+        category: 'Daging',
+        price: 27000,
+        badge: 'BARU',
+        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+        description: 'Irisan daging sapi lembut ditumis bersama bawang bombay dan saus teriyaki gurih manis yang lezat untuk makan siang maupun prasmanan.',
+        ingredients: 'Irisan daging sapi, saus teriyaki, bawang bombay, bawang putih, lada hitam.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+
+      // ================= 3. IKAN (8 items) =================
+      {
+        id: 'ikan-kembung',
+        name: 'Ikan Kembung (Goreng / Balado)',
+        category: 'Ikan',
+        price: 17000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+        description: 'Ikan kembung segar pilihan yang bisa disajikan digoreng kering gurih atau disiram sambal balado merah yang sedap.',
+        ingredients: 'Ikan kembung segar, bumbu kunyit garam, sambal balado (cabai, bawang merah, tomat).',
+        variants: ['Goreng (Sedang)', 'Balado Pedas', 'Balado Sedang', 'Goreng (Tidak Pedas)'],
+      },
+      {
+        id: 'ikan-tongkol',
+        name: 'Ikan Tongkol (Goreng / Balado)',
+        category: 'Ikan',
+        price: 17000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
+        description: 'Potongan ikan tongkol padat daging dengan pilihan penyajian digoreng gurih atau dimasak balado pedas-gurih.',
+        ingredients: 'Ikan tongkol segar, cabai, bawang merah, bawang putih, daun salam.',
+        variants: ['Goreng (Sedang)', 'Balado Pedas', 'Balado Sedang', 'Goreng (Tidak Pedas)'],
+      },
+      {
+        id: 'ikan-lele-pecel-lele',
+        name: 'Ikan Lele (Pecel Lele)',
+        category: 'Ikan',
+        price: 16000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1580476262798-bddd9c4b7369?auto=format&fit=crop&w=800&q=80',
+        description: 'Lele goreng garing di luar dan lembut di dalam dengan cita rasa khas pecel lele rumahan yang selalu jadi favorit.',
+        ingredients: 'Ikan lele segar, bumbu ungkep rempah, sambal pecel lele.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ikan-mujair-goreng',
+        name: 'Ikan Mujair (Goreng)',
+        category: 'Ikan',
+        price: 17000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+        description: 'Ikan mujair segar berbalut bumbu kuning gurih yang digoreng pas hingga renyah dan nikmat disantap bersama nasi hangat.',
+        ingredients: 'Ikan mujair segar, kunyit, bawang putih, ketumbar, garam.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ikan-bandeng-presto-pesmol',
+        name: 'Ikan Bandeng (Presto / Pesmol)',
+        category: 'Ikan',
+        price: 18500,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+        description: 'Ikan bandeng duri lunak yang bisa disajikan sebagai Bandeng Presto gurih atau Bandeng Pesmol berkuah kuning segar.',
+        ingredients: 'Ikan bandeng, kunyit, kemiri, bawang merah, bawang putih, cabai rawit utuh.',
+        variants: ['Presto (Sedang)', 'Pesmol Sedang', 'Pesmol Pedas', 'Presto (Tidak Pedas)'],
+      },
+      {
+        id: 'ikan-mas-goreng-pepes',
+        name: 'Ikan Mas (Goreng / Pepes)',
+        category: 'Ikan',
+        price: 19000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
+        description: 'Ikan mas pilihan dengan opsi digoreng gurih renyah atau dipepes bumbu rempah daun pisang yang harum.',
+        ingredients: 'Ikan mas segar, bumbu rempah, kemangi, daun salam, daun pisang.',
+        variants: ['Goreng (Sedang)', 'Pepes Pedas', 'Pepes Sedang', 'Goreng (Tidak Pedas)'],
+      },
+      {
+        id: 'ikan-bawal-goreng',
+        name: 'Ikan Bawal (Goreng)',
+        category: 'Ikan',
+        price: 18500,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1580476262798-bddd9c4b7369?auto=format&fit=crop&w=800&q=80',
+        description: 'Ikan bawal dengan daging lembut dan gurih alami, digoreng matang merata untuk lauk harian maupun box.',
+        ingredients: 'Ikan bawal segar, bawang putih, ketumbar, kunyit, garam.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'ikan-asin-tipis-balado',
+        name: 'Ikan Asin Tipis (Balado)',
+        category: 'Ikan',
+        price: 14000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+        description: 'Ikan asin tipis renyah yang ditumis bersama sambal balado pedas gurih — pasangan sempurna untuk sayur asem atau lodeh.',
+        ingredients: 'Ikan asin tipis, cabai merah, cabai rawit, bawang merah, bawang putih.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+
+      // ================= 4. SEA FOOD (3 items) =================
+      {
+        id: 'udang',
+        name: 'Udang (Goreng Tepung / Balado / Saus Mentega)',
+        category: 'Seafood',
+        price: 24000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80',
+        description: 'Udang segar pilihan dengan tiga gaya masakan favorit: Goreng Tepung renyah, Balado pedas gurih, atau Saus Mentega harum.',
+        ingredients: 'Udang segar, pilihan tepung bumbu / sambal balado / saus mentega & bawang bombay.',
+        variants: ['Saus Mentega (Sedang)', 'Balado Pedas', 'Balado Sedang', 'Goreng Tepung (Tidak Pedas)'],
+      },
+      {
+        id: 'cumi-asin-oseng-pete',
+        name: 'Cumi Asin (Oseng2 Pete)',
+        category: 'Seafood',
+        price: 23000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80',
+        description: 'Cumi asin gurih yang ditumis bersama pete segar, cabai, dan bawang hingga menghasilkan rasa pedas-gurih yang bikin nambah nasi.',
+        ingredients: 'Cumi asin, pete segar, cabai merah & rawit, bawang merah, bawang putih, tomat.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'cumi-basah',
+        name: 'Cumi Basah (Goreng Tepung / Balado / Saus Tiram)',
+        category: 'Seafood',
+        price: 24000,
+        badge: 'BARU',
+        image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80',
+        description: 'Cumi basah segar dengan tekstur kenyal lembut, tersedia dalam olahan Goreng Tepung, Balado, maupun Saus Tiram.',
+        ingredients: 'Cumi basah segar, pilihan saus tiram / sambal balado / balutan tepung gurih.',
+        variants: ['Saus Tiram (Sedang)', 'Balado Pedas', 'Balado Sedang', 'Goreng Tepung (Tidak Pedas)'],
+      },
+
+      // ================= 5. TELUR (4 items) =================
+      {
+        id: 'telur-balado',
+        name: 'Telur Balado',
+        category: 'Telur',
+        price: 11000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1587486913049-53fc88980cfc?auto=format&fit=crop&w=800&q=80',
+        description: 'Telur rebus yang digoreng berkulit lalu diselimuti sambal balado merah gurih pedas khas masakan rumahan.',
+        ingredients: 'Telur ayam, cabai merah keriting, cabai rawit, bawang merah, bawang putih, tomat.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'telur-dadar',
+        name: 'Telur Dadar',
+        category: 'Telur',
+        price: 10000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=800&q=80',
+        description: 'Telur dadar tebal rumahan dengan irisan daun bawang yang gurih dan lembut, cocok untuk segala suasana.',
+        ingredients: 'Telur ayam segar, daun bawang, bawang merah, garam, lada.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'telur-ceplok-kecap-balado',
+        name: 'Telur Ceplok (Kecap / Balado)',
+        category: 'Telur',
+        price: 11000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80',
+        description: 'Telur mata sapi yang bisa dimasak dengan kuah semur kecap manis-gurih atau dibalut sambal balado.',
+        ingredients: 'Telur ayam, kecap manis & bawang (opsi Kecap) atau sambal balado (opsi Balado).',
+        variants: ['Kecap (Sedang)', 'Balado Pedas', 'Balado Sedang', 'Kecap (Tidak Pedas)'],
+      },
+      {
+        id: 'telur-asin',
+        name: 'Telur Asin',
+        category: 'Telur',
+        price: 9000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=800&q=80',
+        description: 'Telur asin masir dan berminyak dengan rasa gurih pas sebagai pelengkap nasi rames maupun nasi box.',
+        ingredients: 'Telur asin pilihan berkualitas.',
+        variants: ['Original'],
+      },
+
+      // ================= 6. GORENGAN (4 items) =================
+      {
+        id: 'goreng-tempe',
+        name: 'Goreng Tempe',
+        category: 'Gorengan',
+        price: 7000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+        description: 'Potongan tempe segar berbumbu bawang dan ketumbar yang digoreng renyah, lauk wajib di meja makan Nusantara.',
+        ingredients: 'Tempe segar, bawang putih, ketumbar, garam.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'goreng-tahu',
+        name: 'Goreng Tahu',
+        category: 'Gorengan',
+        price: 7000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+        description: 'Tahu pilihan yang digoreng hingga berkulit gurih dan tetap lembut di bagian dalam.',
+        ingredients: 'Tahu segar, bumbu garam bawang.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'bakwan-jagung',
+        name: 'Bakwan Jagung',
+        category: 'Gorengan',
+        price: 8000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+        description: 'Perkedel jagung manis renyah dengan irisan daun bawang dan bumbu rempah yang manis-gurih.',
+        ingredients: 'Jagung manis pipil, tepung, daun bawang, seledri, bawang putih.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'perkedel-kentang',
+        name: 'Perkedel Kentang',
+        category: 'Gorengan',
+        price: 8500,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=80',
+        description: 'Kentang tumbuk berbumbu gurih dan seledri yang dibalur telur lalu digoreng keemasan.',
+        ingredients: 'Kentang pilihan, seledri, bawang merah goreng, telur, lada, pala.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+
+      // ================= 7. SAYUR (7 items) =================
+      {
+        id: 'sayur-sop',
+        name: 'Sayur Sop (Wortel, Kol, Buncis, Bakso)',
+        category: 'Sayur',
+        price: 12000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+        description: 'Sayur berkuah kaldu ringan dan hangat berisi wortel, kol, buncis, dan bakso dengan taburan bawang goreng.',
+        ingredients: 'Wortel, kol, buncis, bakso, daun bawang, seledri, bawang putih & lada.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'sayur-asem',
+        name: 'Sayur Asem',
+        category: 'Sayur',
+        price: 12000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+        description: 'Kuah sayur asem segar asam-gurih yang pas menyegarkan santapan siang bersama ikan goreng, ayam, atau tempe.',
+        ingredients: 'Asam jawa, jagung, kacang tanah, labu/melinjo, bumbu sayur asem.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'sayur-tumis',
+        name: 'Sayur Tumis (Tauge / Kangkung / Buncis)',
+        category: 'Sayur',
+        price: 11500,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+        description: 'Tumis sayuran segar api besar dengan pilihan Tauge, Kangkung, atau Buncis yang tetap renyah dan harum bawang.',
+        ingredients: 'Pilihan Tauge / Kangkung / Buncis segar, bawang putih, bawang merah, cabai.',
+        variants: ['Kangkung (Sedang)', 'Buncis (Sedang)', 'Tauge (Sedang)', 'Pedas'],
+      },
+      {
+        id: 'capcay',
+        name: 'Capcay (Wortel, Baby Jagung, Buncis, Kol, Jamur)',
+        category: 'Sayur',
+        price: 14000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+        description: 'Tumisan aneka sayuran lengkap (wortel, baby jagung, buncis, kol, jamur) dengan kuah kental gurih yang kaya tekstur.',
+        ingredients: 'Wortel, baby jagung, buncis, kol, jamur, bawang putih, saus gurih.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'oseng-oseng',
+        name: 'Oseng-oseng (Wortel, Buncis, Kol, Telur, Bakso)',
+        category: 'Sayur',
+        price: 13000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+        description: 'Oseng sayuran rumahan berisi wortel, buncis, kol, orak-arik telur, dan bakso yang gurih praktis.',
+        ingredients: 'Wortel, buncis, kol, telur, bakso, bawang merah, bawang putih.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'sayur-lodeh',
+        name: 'Sayur Lodeh',
+        category: 'Sayur',
+        price: 13000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+        description: 'Sayuran rumahan berkuah santan gurih yang dimasak dengan bumbu lodeh tradisional.',
+        ingredients: 'Sayuran pilihan, santan, bawang merah, bawang putih, lengkuas, daun salam.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+      {
+        id: 'gulai-daun-singkong',
+        name: 'Gulai Daun Singkong',
+        category: 'Sayur',
+        price: 13000,
+        badge: 'BARU',
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+        description: 'Daun singkong empuk dimasak dengan kuah gulai santan berempah yang gurih dan wangi.',
+        ingredients: 'Daun singkong muda, santan, kunyit, jahe, lengkuas, serai, daun jeruk.',
+        variants: ['Pedas', 'Sedang', 'Tidak Pedas'],
+      },
+
+      // ================= 8. BUAH (4 items) =================
+      {
+        id: 'pisang',
+        name: 'Pisang',
+        category: 'Buah',
+        price: 7000,
+        badge: 'TERLARIS',
+        image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=80',
+        description: 'Pisang matang manis alami pilihan — praktis sebagai pencuci mulut di nasi box maupun meja prasmanan.',
+        ingredients: 'Buah pisang segar matang pilihan.',
+        variants: ['Matang Manis'],
+      },
+      {
+        id: 'jeruk',
+        name: 'Jeruk',
+        category: 'Buah',
+        price: 8000,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=800&q=80',
+        description: 'Buah jeruk segar dengan rasa manis-segar alami untuk menyegarkan santapan.',
+        ingredients: 'Buah jeruk segar pilihan.',
+        variants: ['Manis Segar'],
+      },
+      {
+        id: 'semangka',
+        name: 'Semangka',
+        category: 'Buah',
+        price: 8000,
+        badge: 'FAVORIT',
+        image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80',
+        description: 'Potongan semangka merah segar berair banyak yang manis dan menyegarkan.',
+        ingredients: 'Buah semangka segar potong saji.',
+        variants: ['Potong Saji'],
+      },
+      {
+        id: 'melon',
+        name: 'Melon',
+        category: 'Buah',
+        price: 8500,
+        badge: null,
+        image: 'https://images.unsplash.com/photo-1571575173700-afb949250a50?auto=format&fit=crop&w=800&q=80',
+        description: 'Potongan buah melon segar dengan aroma harum dan rasa manis lembut.',
+        ingredients: 'Buah melon segar potong saji.',
+        variants: ['Potong Saji'],
+      },
+    ];
+
+    // App State
+    let state = {
+      selectedCategory: 'Semua',
+      searchQuery: '',
+      sortBy: 'rekomendasi',
+      cart: [],       // { uid, itemId, name, category, variant, portionId, portionLabel, unitPrice, qty, image }
+      savedIds: [],   // array of itemId
+      activeModalItemId: null,
+      modalSelectedVariant: null,
+      modalSelectedPortionId: 'satuan',
+      modalQty: 1,
+      modalActiveTab: 'deskripsi',
+    };
+
+    // Format number to Rupiah (e.g., Rp18.000)
+    function formatIDR(amount) {
+      return 'Rp' + Math.round(amount).toLocaleString('id-ID');
+    }
+
+    // Show toast feedback
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Render Category Tiles ("BELANJA PER KATEGORI")
+    function renderCategoryTiles() {
+      const grid = document.getElementById('categoryTilesGrid');
+      if (!grid) return;
+
+      const tileCategories = CATEGORIES.filter((c) => c.id !== 'Semua');
+      grid.innerHTML = tileCategories
+        .map((cat) => {
+          const count = MENU_ITEMS.filter((item) => item.category === cat.id).length;
+          const isActive = state.selectedCategory === cat.id;
+          return `
+            <button
+              type="button"
+              onclick="selectCategoryAndScroll('${cat.id}')"
+              class="group text-left bg-white hover:bg-herb-soft/50 rounded-2xl p-3.5 sm:p-4 border ${
+                isActive ? 'border-herb ring-2 ring-herb/20' : 'border-stone-200 hover:border-herb/60'
+              } shadow-2xs transition active:scale-[0.98]"
+            >
+              <div class="w-11 h-11 rounded-2xl ${cat.bg} flex items-center justify-center text-2xl mb-2.5 group-hover:scale-105 transition">
+                ${cat.emoji}
+              </div>
+              <div class="font-display-bold font-extrabold uppercase text-lg sm:text-xl text-ink leading-none">
+                ${cat.name}
+              </div>
+              <div class="text-xs text-ink-muted mt-1">${count} menu</div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    // Render Category Filter Pills & Mobile Menu Categories
+    function renderFilterPills() {
+      const pillsContainer = document.getElementById('categoryFilterPills');
+      const mobileCatList = document.getElementById('mobileCategoryList');
+
+      if (pillsContainer) {
+        pillsContainer.innerHTML = CATEGORIES.map((cat) => {
+          const count =
+            cat.id === 'Semua'
+              ? MENU_ITEMS.length
+              : MENU_ITEMS.filter((item) => item.category === cat.id).length;
+          const active = state.selectedCategory === cat.id;
+          return `
+            <button
+              type="button"
+              onclick="selectCategory('${cat.id}')"
+              class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition active:scale-95 ${
+                active
+                  ? 'bg-herb text-white shadow-sm'
+                  : 'bg-cream text-ink hover:bg-stone-200/80 border border-stone-200'
+              }"
+            >
+              <span>${cat.emoji}</span>
+              <span>${cat.name}</span>
+              <span class="text-[11px] opacity-80">(${count})</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (mobileCatList) {
+        mobileCatList.innerHTML = CATEGORIES.filter((c) => c.id !== 'Semua')
+          .map(
+            (cat) => `
+            <a
+              href="#katalog-menu"
+              onclick="selectCategory('${cat.id}'); toggleMobileMenu(false);"
+              class="flex items-center gap-2 px-3 py-2 rounded-xl bg-cream hover:bg-herb-soft text-xs font-bold text-ink transition"
+            >
+              <span>${cat.emoji}</span>
+              <span>${cat.name}</span>
+            </a>
+          `
+          )
+          .join('');
+      }
+    }
+
+    // Filter & sort menu items
+    function getFilteredSortedItems() {
+      const query = state.searchQuery.trim().toLowerCase();
+
+      let list = MENU_ITEMS.filter((item) => {
+        const matchesCat = state.selectedCategory === 'Semua' || item.category === state.selectedCategory;
+        if (!matchesCat) return false;
+        if (!query) return true;
+        return (
+          item.name.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.ingredients.toLowerCase().includes(query)
+        );
+      });
+
+      if (state.sortBy === 'harga-rendah') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'harga-tinggi') {
+        list.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === 'nama-az') {
+        list.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+      }
+
+      return list;
+    }
+
+    // Render Menu Catalog Cards
+    function renderCatalog() {
+      const grid = document.getElementById('menuCatalogGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+      const countLabel = document.getElementById('catalogCountLabel');
+      const banner = document.getElementById('activeFilterBanner');
+      const bannerText = document.getElementById('activeFilterText');
+
+      const items = getFilteredSortedItems();
+
+      if (countLabel) {
+        countLabel.textContent = `${items.length} menu ditampilkan`;
+      }
+
+      const isFiltered = state.selectedCategory !== 'Semua' || state.searchQuery.trim() !== '';
+      if (banner && bannerText) {
+        if (isFiltered) {
+          banner.classList.remove('hidden');
+          const parts = [];
+          if (state.selectedCategory !== 'Semua') parts.push(`Kategori: <strong>${state.selectedCategory}</strong>`);
+          if (state.searchQuery.trim()) parts.push(`Pencarian: "<strong>${escapeHtml(state.searchQuery.trim())}</strong>"`);
+          bannerText.innerHTML = `Menampilkan ${items.length} hasil untuk ${parts.join(' • ')}`;
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      if (!grid || !emptyState) return;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = items
+        .map((item) => {
+          const isSaved = state.savedIds.includes(item.id);
+          const badgeHtml = item.badge
+            ? `<span class="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow ${
+                item.badge === 'TERLARIS'
+                  ? 'bg-terracotta text-white'
+                  : item.badge === 'FAVORIT'
+                  ? 'bg-gold text-ink'
+                  : 'bg-herb text-white'
+              }">${item.badge}</span>`
+            : '';
+
+          return `
+            <article class="group bg-cream/70 hover:bg-white rounded-2xl border border-stone-200 hover:border-herb/60 overflow-hidden shadow-2xs hover:shadow-lg transition flex flex-col justify-between">
+              <div>
+                <!-- Dish Image + Favorite Toggle -->
+                <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden cursor-pointer" onclick="openDishDetail('${item.id}')">
+                  <img
+                    src="${item.image}"
+                    alt="${escapeHtml(item.name)}"
+                    loading="lazy"
+                    onerror="this.src='https://placehold.co/600x450/EBF3EF/1E4D3B?text=${encodeURIComponent(item.category)}'"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                  ${badgeHtml}
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); toggleSaved('${item.id}')"
+                    aria-label="Simpan ${escapeHtml(item.name)} ke favorit"
+                    class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white flex items-center justify-center shadow transition active:scale-90"
+                  >
+                    <svg class="w-4 h-4 ${isSaved ? 'fill-terracotta text-terracotta' : 'text-stone-500'}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-herb mb-1">
+                    <span>${escapeHtml(item.category)}</span>
+                    <span class="text-ink-muted font-medium normal-case">${item.variants.length} opsi rasa</span>
+                  </div>
+
+                  <h3
+                    onclick="openDishDetail('${item.id}')"
+                    class="font-display-bold font-extrabold uppercase text-xl text-ink leading-snug cursor-pointer hover:text-herb transition"
+                  >
+                    ${escapeHtml(item.name)}
+                  </h3>
+
+                  <p class="text-xs text-ink-muted line-clamp-2 mt-1 leading-relaxed">
+                    ${escapeHtml(item.description)}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Price & Actions Footer -->
+              <div class="px-4 pb-4 pt-2 border-t border-stone-200/70 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[10px] font-semibold uppercase text-ink-muted">Mulai</span>
+                  <span class="font-display-bold font-extrabold text-xl text-ink">${formatIDR(item.price)}</span>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="openDishDetail('${item.id}')"
+                    class="px-3 py-2 rounded-xl border border-stone-300 hover:border-herb text-xs font-bold text-ink hover:text-herb transition"
+                  >
+                    Detail
+                  </button>
+                  <button
+                    type="button"
+                    onclick="quickAddDish('${item.id}')"
+                    class="px-3.5 py-2 rounded-xl bg-herb hover:bg-herb-dark text-white text-xs font-bold transition active:scale-95 shadow-2xs"
+                  >
+                    + Pesan
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Category & Search / Sort handlers
+    function selectCategory(categoryId) {
+      state.selectedCategory = categoryId;
+      renderCategoryTiles();
+      renderFilterPills();
+      renderCatalog();
+    }
+
+    function selectCategoryAndScroll(categoryId) {
+      selectCategory(categoryId);
+      const target = document.getElementById('katalog-menu');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function resetFiltersAndScroll(sectionId) {
+      resetAllFilters();
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = 'Semua';
+      state.searchQuery = '';
+      state.sortBy = 'rekomendasi';
+
+      const hInput = document.getElementById('headerSearchInput');
+      const cInput = document.getElementById('catalogSearchInput');
+      const sortEl = document.getElementById('sortSelect');
+      if (hInput) hInput.value = '';
+      if (cInput) cInput.value = '';
+      if (sortEl) sortEl.value = 'rekomendasi';
+
+      renderCategoryTiles();
+      renderFilterPills();
+      renderCatalog();
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      const hInput = document.getElementById('headerSearchInput');
+      const cInput = document.getElementById('catalogSearchInput');
+      if (hInput && hInput.value !== val) hInput.value = val;
+      if (cInput && cInput.value !== val) cInput.value = val;
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      handleSearchInput('');
+    }
+
+    function toggleSearchBar() {
+      const box = document.getElementById('searchBarContainer');
+      if (!box) return;
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        const input = document.getElementById('headerSearchInput');
+        if (input) input.focus();
+      }
+    }
+
+    function handleSortChange(sortValue) {
+      state.sortBy = sortValue;
+      renderCatalog();
+    }
+
+    // Mega Menu Logic
+    let megaMenuCloseTimer = null;
+    function openMegaMenu(groupKey) {
+      clearTimeout(megaMenuCloseTimer);
+      const panel = document.getElementById('megaMenuPanel');
+      const content = document.getElementById('megaMenuContent');
+      if (!panel || !content) return;
+
+      const groups = {
+        'lauk-utama': {
+          title: 'Ayam & Daging Rumahan',
+          subtitle: 'Masakan ayam goreng, bakar, semur, rica-rica, pepes serta rendang, semur & sop daging.',
+          cats: ['Ayam', 'Daging'],
+        },
+        'ikan-seafood': {
+          title: 'Ikan Segar & Seafood Pilihan',
+          subtitle: 'Kembung, tongkol, lele, mujair, bandeng, ikan mas, bawal, ikan asin, udang & cumi.',
+          cats: ['Ikan', 'Seafood'],
+        },
+        'sayur-pelengkap': {
+          title: 'Sayur, Telur, Gorengan & Buah',
+          subtitle: 'Lengkapi menu harian dan prasmanan dengan sayur segar, telur, gorengan, dan buah potong.',
+          cats: ['Sayur', 'Telur', 'Gorengan', 'Buah'],
+        },
+      };
+
+      const grp = groups[groupKey];
+      if (!grp) return;
+
+      const sampleItems = MENU_ITEMS.filter((item) => grp.cats.includes(item.category)).slice(0, 4);
+
+      content.innerHTML = `
+        <div class="grid grid-cols-12 gap-6 items-start">
+          <div class="col-span-4 space-y-3 pr-4 border-r border-stone-200">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta">KATEGORI PILIHAN</span>
+            <h3 class="font-display-bold font-extrabold uppercase text-2xl text-ink">${grp.title}</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">${grp.subtitle}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${grp.cats
+                .map(
+                  (c) => `
+                <a
+                  href="#katalog-menu"
+                  onclick="selectCategory('${c}'); closeMegaMenu();"
+                  class="px-3.5 py-1.5 rounded-xl bg-herb text-white text-xs font-bold hover:bg-herb-dark transition"
+                >
+                  Lihat ${c} →
+                </a>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="col-span-8 grid grid-cols-4 gap-3.5">
+            ${sampleItems
+              .map(
+                (item) => `
+              <div
+                onclick="openDishDetail('${item.id}'); closeMegaMenu();"
+                class="group cursor-pointer bg-cream hover:bg-white rounded-xl p-2.5 border border-stone-200 hover:border-herb transition"
+              >
+                <div class="aspect-[4/3] rounded-lg overflow-hidden bg-stone-100 mb-2">
+                  <img
+                    src="${item.image}"
+                    alt="${escapeHtml(item.name)}"
+                    onerror="this.src='https://placehold.co/300x220/EBF3EF/1E4D3B?text=Menu'"
+                    class="w-full h-full object-cover group-hover:scale-105 transition"
+                  />
+                </div>
+                <div class="text-xs font-bold text-ink line-clamp-1">${escapeHtml(item.name)}</div>
+                <div class="text-xs font-extrabold text-herb mt-0.5">${formatIDR(item.price)}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      panel.classList.remove('hidden');
+    }
+
+    function closeMegaMenu() {
+      megaMenuCloseTimer = setTimeout(() => {
+        const panel = document.getElementById('megaMenuPanel');
+        if (panel) panel.classList.add('hidden');
+      }, 120);
+    }
+
+    // Mobile Drawer Toggle
+    function toggleMobileMenu(show) {
+      const overlay = document.getElementById('mobileMenuOverlay');
+      if (!overlay) return;
+      if (show) {
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // Dish Detail Modal
+    function openDishDetail(itemId) {
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      if (!item) return;
+
+      state.activeModalItemId = item.id;
+      state.modalSelectedVariant = item.variants[0] || 'Sedang';
+      state.modalSelectedPortionId = 'satuan';
+      state.modalQty = 1;
+      state.modalActiveTab = 'deskripsi';
+
+      renderDishDetailModal();
+      const modal = document.getElementById('dishDetailModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDishDetail() {
+      const modal = document.getElementById('dishDetailModal');
+      if (modal) modal.classList.add('hidden');
+      state.activeModalItemId = null;
+    }
+
+    function renderDishDetailModal() {
+      const item = MENU_ITEMS.find((m) => m.id === state.activeModalItemId);
+      const card = document.getElementById('dishDetailCard');
+      if (!item || !card) return;
+
+      const portionObj = PORTION_OPTIONS.find((p) => p.id === state.modalSelectedPortionId) || PORTION_OPTIONS[0];
+      const computedUnitPrice = Math.round(item.price * portionObj.multiplier);
+      const computedTotalPrice = computedUnitPrice * state.modalQty;
+      const isSaved = state.savedIds.includes(item.id);
+
+      const directWaMessage = encodeURIComponent(
+        `Halo Ma' MAU Catering, saya mau tanya/pesan menu:\n• *${item.name}* (${state.modalSelectedVariant})\n• Kemasan: ${portionObj.label}\n• Jumlah: ${state.modalQty}\n• Estimasi: ${formatIDR(computedTotalPrice)}`
+      );
+
+      let tabContentHtml = '';
+      if (state.modalActiveTab === 'deskripsi') {
+        tabContentHtml = `
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">${escapeHtml(item.description)}</p>
+          <div class="mt-2.5 text-xs text-ink">
+            <span class="font-bold text-herb">Komposisi &amp; Bumbu:</span> ${escapeHtml(item.ingredients)}
+          </div>
+        `;
+      } else if (state.modalActiveTab === 'porsi') {
+        tabContentHtml = `
+          <ul class="text-xs sm:text-sm text-ink-muted space-y-1.5 list-disc pl-4">
+            <li><strong>Porsi Satuan:</strong> Cocok untuk makan harian, lauk tambahan, atau uji rasa.</li>
+            <li><strong>Box 10 Porsi:</strong> Praktis untuk rapat tim, arisan keluarga, atau syukuran kecil.</li>
+            <li><strong>Tray Prasmanan (±25 Porsi):</strong> Disiapkan dalam porsi besar untuk acara kumpul keluarga atau event.</li>
+          </ul>
+        `;
+      } else {
+        tabContentHtml = `
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Pesanan dimasak fresh sesuai jadwal. Gratis ongkir area terdekat mulai pembelanjaan <strong>${formatIDR(FREE_DELIVERY_THRESHOLD)}</strong>. Ongkir pasti dan jadwal kirim dikonfirmasi langsung melalui WhatsApp <strong>0888-0108-8344</strong>.
+          </p>
+        `;
+      }
+
+      card.innerHTML = `
+        <button
+          type="button"
+          onclick="closeDishDetail()"
+          aria-label="Tutup detail menu"
+          class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-stone-100 text-ink shadow-md flex items-center justify-center transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <!-- Left Photo -->
+          <div class="md:col-span-5 bg-cream p-5 flex flex-col justify-between border-b md:border-b-0 md:border-r border-stone-200">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-square bg-stone-100 shadow-xs">
+              <img
+                src="${item.image}"
+                alt="${escapeHtml(item.name)}"
+                onerror="this.src='https://placehold.co/600x600/EBF3EF/1E4D3B?text=${encodeURIComponent(item.category)}'"
+                class="w-full h-full object-cover"
+              />
+              ${
+                item.badge
+                  ? `<span class="absolute top-3 left-3 bg-terracotta text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">${item.badge}</span>`
+                  : ''
+              }
+            </div>
+
+            <div class="mt-4 bg-white rounded-2xl p-3.5 border border-stone-200/80 text-xs text-ink-muted">
+              <div class="font-bold text-ink mb-0.5">Info Kemasan Dipilih:</div>
+              <div>${portionObj.label} — ${portionObj.note}</div>
+            </div>
+          </div>
+
+          <!-- Right Options & Actions -->
+          <div class="md:col-span-7 p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-herb">${escapeHtml(item.category)}</span>
+              <h2 class="font-display-bold font-extrabold uppercase text-3xl text-ink leading-tight mt-0.5">
+                ${escapeHtml(item.name)}
+              </h2>
+              <div class="flex items-baseline gap-2.5 mt-1">
+                <span class="font-display-bold font-extrabold text-3xl text-terracotta">
+                  ${formatIDR(computedUnitPrice)}
+                </span>
+                <span class="text-xs text-ink-muted">/ ${portionObj.label}</span>
+              </div>
+            </div>
+
+            <!-- Variant / Spice / Style Selector -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-ink mb-2">
+                1. Pilih Varian / Tingkat Pedas / Olahan: <span class="text-herb">${escapeHtml(state.modalSelectedVariant)}</span>
+              </label>
+              <div class="flex flex-wrap gap-2">
+                ${item.variants
+                  .map(
+                    (v) => `
+                  <button
+                    type="button"
+                    onclick="setModalVariant('${escapeJs(v)}')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+                      state.modalSelectedVariant === v
+                        ? 'bg-herb text-white border-herb shadow-2xs'
+                        : 'bg-cream text-ink border-stone-300 hover:border-herb'
+                    }"
+                  >
+                    ${escapeHtml(v)}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <!-- Portion / Pack Selector -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-ink mb-2">
+                2. Pilih Porsi / Kemasan:
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${PORTION_OPTIONS.map((p) => {
+                  const active = state.modalSelectedPortionId === p.id;
+                  const pPrice = Math.round(item.price * p.multiplier);
+                  return `
+                    <button
+                      type="button"
+                      onclick="setModalPortion('${p.id}')"
+                      class="text-left p-2.5 rounded-xl border transition ${
+                        active
+                          ? 'bg-gold-light border-gold ring-2 ring-gold/30'
+                          : 'bg-cream border-stone-200 hover:border-herb'
+                      }"
+                    >
+                      <div class="text-xs font-extrabold text-ink">${p.label}</div>
+                      <div class="text-xs font-bold text-herb mt-0.5">${formatIDR(pPrice)}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Quantity + Favorite + Add to Cart -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <div class="flex items-center border border-stone-300 rounded-xl bg-cream">
+                <button
+                  type="button"
+                  onclick="adjustModalQty(-1)"
+                  aria-label="Kurangi jumlah"
+                  class="px-3.5 py-2.5 font-extrabold text-ink hover:bg-stone-200/70 rounded-l-xl transition"
+                >
+                  −
+                </button>
+                <span class="px-3.5 py-2.5 text-sm font-extrabold text-ink">${state.modalQty}</span>
+                <button
+                  type="button"
+                  onclick="adjustModalQty(1)"
+                  aria-label="Tambah jumlah"
+                  class="px-3.5 py-2.5 font-extrabold text-ink hover:bg-stone-200/70 rounded-r-xl transition"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onclick="toggleSaved('${item.id}'); renderDishDetailModal();"
+                aria-label="Simpan ke favorit"
+                class="p-2.5 rounded-xl border border-stone-300 hover:border-terracotta bg-white transition"
+                title="Simpan ke Favorit"
+              >
+                <svg class="w-5 h-5 ${isSaved ? 'fill-terracotta text-terracotta' : 'text-stone-600'}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onclick="addModalItemToCart()"
+                class="flex-1 min-w-[180px] bg-terracotta hover:bg-terracotta-dark text-white font-display-bold font-extrabold uppercase tracking-wider text-lg py-2.5 px-5 rounded-xl shadow-md active:scale-[0.99] transition"
+              >
+                TAMBAH KE PESANAN • ${formatIDR(computedTotalPrice)}
+              </button>
+            </div>
+
+            <!-- Direct WA Link for this specific dish -->
+            <a
+              href="https://wa.me/${WA_NUMBER}?text=${directWaMessage}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full flex items-center justify-center gap-2 bg-[#25D366]/15 hover:bg-[#25D366]/25 text-herb-dark border border-[#25D366]/40 font-bold text-xs py-2.5 px-4 rounded-xl transition"
+            >
+              <span>Tanya / Pesan Menu Ini Langsung ke WA 0888-0108-8344</span>
+              <span>→</span>
+            </a>
+
+            <!-- Accordion / Info Tabs -->
+            <div class="pt-2 border-t border-stone-200">
+              <div class="flex gap-2 mb-2.5">
+                <button
+                  type="button"
+                  onclick="setModalTab('deskripsi')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    state.modalActiveTab === 'deskripsi' ? 'bg-herb text-white' : 'bg-cream text-ink-muted hover:text-ink'
+                  }"
+                >
+                  Deskripsi &amp; Bumbu
+                </button>
+                <button
+                  type="button"
+                  onclick="setModalTab('porsi')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    state.modalActiveTab === 'porsi' ? 'bg-herb text-white' : 'bg-cream text-ink-muted hover:text-ink'
+                  }"
+                >
+                  Info Porsi
+                </button>
+                <button
+                  type="button"
+                  onclick="setModalTab('pengiriman')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    state.modalActiveTab === 'pengiriman' ? 'bg-herb text-white' : 'bg-cream text-ink-muted hover:text-ink'
+                  }"
+                >
+                  Pengiriman
+                </button>
+              </div>
+              <div class="bg-cream rounded-2xl p-3.5 border border-stone-200/70">
+                ${tabContentHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setModalVariant(variant) {
+      state.modalSelectedVariant = variant;
+      renderDishDetailModal();
+    }
+
+    function setModalPortion(portionId) {
+      state.modalSelectedPortionId = portionId;
+      renderDishDetailModal();
+    }
+
+    function adjustModalQty(delta) {
+      state.modalQty = Math.max(1, state.modalQty + delta);
+      renderDishDetailModal();
+    }
+
+    function setModalTab(tabName) {
+      state.modalActiveTab = tabName;
+      renderDishDetailModal();
+    }
+
+    function addModalItemToCart() {
+      const item = MENU_ITEMS.find((m) => m.id === state.activeModalItemId);
+      if (!item) return;
+
+      const portionObj = PORTION_OPTIONS.find((p) => p.id === state.modalSelectedPortionId) || PORTION_OPTIONS[0];
+      const unitPrice = Math.round(item.price * portionObj.multiplier);
+
+      addToCartInternal({
+        itemId: item.id,
+        name: item.name,
+        category: item.category,
+        variant: state.modalSelectedVariant,
+        portionId: portionObj.id,
+        portionLabel: portionObj.label,
+        unitPrice,
+        qty: state.modalQty,
+        image: item.image,
+      });
+
+      closeDishDetail();
+      openCartDrawer();
+    }
+
+    function quickAddDish(itemId) {
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      if (!item) return;
+
+      addToCartInternal({
+        itemId: item.id,
+        name: item.name,
+        category: item.category,
+        variant: item.variants[0] || 'Sedang',
+        portionId: 'satuan',
+        portionLabel: 'Porsi Satuan',
+        unitPrice: item.price,
+        qty: 1,
+        image: item.image,
+      });
+    }
+
+    function addToCartInternal(entry) {
+      const uid = `${entry.itemId}__${entry.variant}__${entry.portionId}`;
+      const existing = state.cart.find((c) => c.uid === uid);
+      if (existing) {
+        existing.qty += entry.qty;
+      } else {
+        state.cart.push({ ...entry, uid });
+      }
+      updateCartUI();
+      showToast(`${entry.name} (${entry.portionLabel}) masuk ke pesanan.`);
+    }
+
+    function updateCartQty(uid, delta) {
+      const idx = state.cart.findIndex((c) => c.uid === uid);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(uid) {
+      state.cart = state.cart.filter((c) => c.uid !== uid);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+
+      const badge = document.getElementById('cartCountBadge');
+      const subtitle = document.getElementById('cartHeaderSubtitle');
+      const subtotalEl = document.getElementById('cartSubtotalDisplay');
+      const itemsContainer = document.getElementById('cartItemsContainer');
+      const freeText = document.getElementById('freeDeliveryText');
+      const freeBar = document.getElementById('freeDeliveryBar');
+
+      if (badge) badge.textContent = totalItems;
+      if (subtitle) subtitle.textContent = `${totalItems} item dipilih`;
+      if (subtotalEl) subtotalEl.textContent = formatIDR(subtotal);
+
+      // Free delivery indicator
+      if (freeText && freeBar) {
+        const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+        freeBar.style.width = `${pct}%`;
+
+        if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+          freeText.textContent = 'Selamat! Pesanan Anda memenuhi syarat gratis ongkir area terdekat.';
+          freeBar.className = 'h-full bg-herb transition-all duration-300';
+        } else {
+          const sisa = FREE_DELIVERY_THRESHOLD - subtotal;
+          freeText.textContent = `Tambah ${formatIDR(sisa)} lagi untuk gratis ongkir area terdekat!`;
+          freeBar.className = 'h-full bg-gold transition-all duration-300';
+        }
+      }
+
+      if (!itemsContainer) return;
+
+      if (state.cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="text-4xl mb-2">🛒</div>
+            <h3 class="font-display-bold font-extrabold uppercase text-xl text-ink">Daftar Pesanan Masih Kosong</h3>
+            <p class="text-xs text-ink-muted mt-1 max-w-xs mx-auto">
+              Pilih menu masakan rumahan atau prasmanan dari katalog, lalu klik "+ Pesan" atau buka detail menu.
+            </p>
+            <a
+              href="#katalog-menu"
+              onclick="closeCartDrawer()"
+              class="inline-block mt-4 bg-herb text-white text-xs font-bold px-4 py-2.5 rounded-xl"
+            >
+              Jelajahi Menu
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = state.cart
+        .map(
+          (item) => `
+          <div class="flex gap-3 bg-cream rounded-2xl p-3 border border-stone-200">
+            <img
+              src="${item.image}"
+              alt="${escapeHtml(item.name)}"
+              onerror="this.src='https://placehold.co/120x120/EBF3EF/1E4D3B?text=Menu'"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 bg-stone-100"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-sm text-ink truncate">${escapeHtml(item.name)}</h4>
+                <button
+                  type="button"
+                  onclick="removeCartItem('${item.uid}')"
+                  class="text-[11px] font-bold text-terracotta hover:underline shrink-0"
+                >
+                  Hapus
+                </button>
+              </div>
+              <div class="text-[11px] text-ink-muted">
+                ${escapeHtml(item.variant)} • ${escapeHtml(item.portionLabel)}
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center bg-white border border-stone-300 rounded-lg">
+                  <button
+                    type="button"
+                    onclick="updateCartQty('${item.uid}', -1)"
+                    class="px-2.5 py-1 text-xs font-extrabold hover:bg-stone-100 rounded-l-lg"
+                  >−</button>
+                  <span class="px-2.5 py-1 text-xs font-extrabold">${item.qty}</span>
+                  <button
+                    type="button"
+                    onclick="updateCartQty('${item.uid}', 1)"
+                    class="px-2.5 py-1 text-xs font-extrabold hover:bg-stone-100 rounded-r-lg"
+                  >+</button>
+                </div>
+                <span class="text-xs sm:text-sm font-extrabold text-ink">
+                  ${formatIDR(item.unitPrice * item.qty)}
+                </span>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      if (drawer) drawer.classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      if (drawer) drawer.classList.add('hidden');
+    }
+
+    // Build formatted Indonesian WhatsApp checkout message & open wa.me/6288801088344
+    function checkoutViaWhatsApp() {
+      const nameVal = (document.getElementById('customerNameInput')?.value || '').trim();
+      const dateVal = (document.getElementById('eventDateInput')?.value || '').trim();
+
+      let lines = [
+        "Halo *Ma' MAU Catering*, saya ingin memesan catering dengan rincian berikut:",
+        "",
+      ];
+
+      if (nameVal) {
+        lines.push(`• *Nama Pemesan:* ${nameVal}`);
+      }
+      if (dateVal) {
+        lines.push(`• *Tanggal / Waktu Acara:* ${dateVal}`);
+      }
+      if (nameVal || dateVal) {
+        lines.push("");
+      }
+
+      if (state.cart.length === 0) {
+        lines.push("(Saya ingin konsultasi pilihan menu & paket yang tersedia)");
+      } else {
+        lines.push("*Daftar Menu Pesanan:*");
+        let subtotal = 0;
+        state.cart.forEach((item, idx) => {
+          const lineTotal = item.unitPrice * item.qty;
+          subtotal += lineTotal;
+          lines.push(
+            `${idx + 1}. *${item.name}* — ${item.variant} (${item.portionLabel}) x${item.qty} = ${formatIDR(lineTotal)}`
+          );
+        });
+        lines.push("");
+        lines.push(`*Estimasi Subtotal:* ${formatIDR(subtotal)}`);
+        lines.push(
+          subtotal >= FREE_DELIVERY_THRESHOLD
+            ? "*Status Ongkir:* Memenuhi syarat gratis ongkir area terdekat"
+            : "*Status Ongkir:* Menunggu konfirmasi ongkir sesuai lokasi"
+        );
+      }
+
+      lines.push("");
+      lines.push("Mohon info ketersediaan dan total pastinya ya. Terima kasih!");
+
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Saved / Favorites logic
+    function toggleSaved(itemId) {
+      const idx = state.savedIds.indexOf(itemId);
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      if (idx === -1) {
+        state.savedIds.push(itemId);
+        if (item) showToast(`${item.name} disimpan ke favorit.`);
+      } else {
+        state.savedIds.splice(idx, 1);
+        if (item) showToast(`${item.name} dihapus dari favorit.`);
+      }
+      updateSavedBadge();
+      renderCatalog();
+    }
+
+    function updateSavedBadge() {
+      const badge = document.getElementById('savedCountBadge');
+      if (!badge) return;
+      if (state.savedIds.length > 0) {
+        badge.textContent = state.savedIds.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openSavedModal() {
+      const modal = document.getElementById('savedModal');
+      const body = document.getElementById('savedModalBody');
+      if (!modal || !body) return;
+
+      const savedItems = MENU_ITEMS.filter((m) => state.savedIds.includes(m.id));
+      if (savedItems.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-8 text-sm text-ink-muted">
+            Belum ada menu favorit yang disimpan. Klik ikon hati pada kartu menu manapun untuk menyimpannya.
+          </div>
+        `;
+      } else {
+        body.innerHTML = savedItems
+          .map(
+            (item) => `
+            <div class="flex items-center justify-between gap-3 bg-cream p-3 rounded-2xl border border-stone-200">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  src="${item.image}"
+                  alt="${escapeHtml(item.name)}"
+                  onerror="this.src='https://placehold.co/100x100/EBF3EF/1E4D3B?text=Menu'"
+                  class="w-14 h-14 rounded-xl object-cover shrink-0"
+                />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-ink truncate">${escapeHtml(item.name)}</div>
+                  <div class="text-xs font-extrabold text-herb">${formatIDR(item.price)} <span class="font-normal text-ink-muted">/ porsi</span></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onclick="closeSavedModal(); openDishDetail('${item.id}');"
+                  class="px-3 py-1.5 rounded-xl bg-herb text-white text-xs font-bold hover:bg-herb-dark"
+                >
+                  Pilih Opsi
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleSaved('${item.id}'); openSavedModal();"
+                  class="px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs font-bold text-terracotta hover:bg-terracotta-soft"
+                >
+                  Hapus
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeSavedModal() {
+      const modal = document.getElementById('savedModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // Newsletter handler
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      const feedback = document.getElementById('newsletterFeedback');
+      if (!input || !input.value.trim()) return;
+
+      const email = input.value.trim();
+      input.value = '';
+      if (feedback) {
+        feedback.textContent = `Terima kasih! Email ${email} telah terdaftar untuk info menu spesial & promo Ma' MAU Catering.`;
+        feedback.classList.remove('hidden');
+      }
+      showToast('Berhasil mendaftar info menu Ma\' MAU Catering.');
+    }
+
+    // Security helpers for HTML/JS string interpolation
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Close modals/drawers on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDishDetail();
+        closeCartDrawer();
+        closeSavedModal();
+        toggleMobileMenu(false);
+        const panel = document.getElementById('megaMenuPanel');
+        if (panel) panel.classList.add('hidden');
+      }
+    });
+
+    // Initialize application on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const yr = document.getElementById('currentYear');
+      if (yr) yr.textContent = new Date().getFullYear();
+
+      renderCategoryTiles();
+      renderFilterPills();
+      renderCatalog();
+      updateCartUI();
+      updateSavedBadge();
+    });
+  </script>
+</body>
+</html>
